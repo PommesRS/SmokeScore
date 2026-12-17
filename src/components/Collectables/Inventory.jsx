@@ -6,12 +6,15 @@ import ItemCard from './ItemCard'
 import { useNavigate } from 'react-router-dom'
 import MysteryBox from './MysteryBox'
 
-export const ItemHolder = ({children, id}) => {
+export const ItemHolder = ({children, isStackable, amount}) => {
     const theme = useTheme()
 
     return (
-        <Grid size={4} justifyContent={'center'} alignItems={'center'} overflow={'hidden'} display={'flex'} sx={{background: theme.palette.background.paper, p: 2, maxWidth: '96px', minWidth: '96px', maxHeight: '96px', minHeight: '96px', border: `1px solid ${theme.palette.background.default}`, borderRadius: 2, boxShadow: 'inset 0px 0px 34px 0px rgba(0,0,0,0.25)'}}>
+        <Grid size={4} justifyContent={'center'} alignItems={'center'} overflow={'hidden'} display={'flex'} position={'relative'} sx={{background: theme.palette.background.paper, p: 2, maxWidth: '96px', minWidth: '96px', maxHeight: '96px', minHeight: '96px', border: `1px solid ${theme.palette.background.default}`, borderRadius: 2, boxShadow: 'inset 0px 0px 34px 0px rgba(0,0,0,0.25)'}}>
             {children}
+        {isStackable && (
+            <Typography fontWeight={'bold'} top={0} right={5} fontSize={'27px'} position={'absolute'} sx={{'rotate': '10deg'}}>{amount}</Typography>
+        )}
         </Grid>
     )
 }
@@ -79,7 +82,7 @@ const Inventory = () => {
                             itemsOfAKind.push(
                                 <React.Fragment key={index}>
                                     <label htmlFor={ownedItem[0]}>
-                                        <ItemHolder key={index}>
+                                        <ItemHolder key={index} isStackable={item.stackable} amount={itemsOfAKind.length + 1}>
                                             <item.icon size={'80px'} isItem={true}/>
                                         </ItemHolder>
                                     </label>
@@ -88,7 +91,12 @@ const Inventory = () => {
                             )
                             
                         }
-                        return itemsOfAKind
+                        console.log(itemsOfAKind)
+                        if (item.stackable === true) {
+                            return itemsOfAKind[itemsOfAKind.length - 1]
+                        }else {
+                            return itemsOfAKind
+                        }
                     })}
                     {Array.from(Array(10 - (sumOfItems > 10 ? 10 : sumOfItems))).map((_, index) => (
                         <ItemHolder/>

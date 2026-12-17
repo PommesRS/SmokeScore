@@ -42,7 +42,7 @@ const ItemCard = ({open, toggleDrawer, item, currentAmount, isShop, setSnackMess
         if (item.amountNeeded <= currentAmount ) {
             const matchingItem = ownedItems?.find(x => x.id === id)
             if(typeof matchingItem !== 'undefined'){
-                if(matchingItem.amount < maxAmountOfItem){
+                if(matchingItem.amount < maxAmountOfItem || maxAmountOfItem < 0){
                     console.log('bought')
                     await decreaseAmount(item.amountNeeded)
                     inventory.addItem(id, matchingItem.amount + 1)

@@ -28,6 +28,7 @@ import Inventory from "./Collectables/Inventory";
 import ProfilePage from "./Settings/ProfilePage";
 import PetComponent from "./SmokePet/PetCustomization";
 import PetCustomization from "./SmokePet/PetCustomization";
+import PetMain from "./SmokePet/PetMain";
 import Quests from "./Badge/Quests";
 
 export{
@@ -61,5 +62,6 @@ export{
     ProfilePage,
     PetComponent,
     PetCustomization,
+    PetMain,
     Quests
 }

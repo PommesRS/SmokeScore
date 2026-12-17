@@ -14,7 +14,6 @@ export function UserInventoryContextProvider({ children }) {
 
     useEffect(() => {
         if(!user) return;
-        console.log(userData)
 
         const ref = collection(db, 'Users', user.uid, 'Inventory')
         
@@ -37,6 +36,21 @@ export function UserInventoryContextProvider({ children }) {
     const getItemById = (id) => {
         if(!inventory) return
         return inventory.find(el => el.id === id)
+    }
+
+    const getItemByType = (type) => {
+        if(!inventory) return
+
+        var itemsOfType = new Map()
+
+        inventory.map((item) => {
+            if (item.id.indexOf(type) >= 0) {
+                var data = item.data()
+                itemsOfType.set(item.id, data.amount)
+            }
+        })
+
+        return itemsOfType.length < 1 ? null : itemsOfType
     }
 
     const addItem = async (id, amount) => {
@@ -107,7 +121,7 @@ export function UserInventoryContextProvider({ children }) {
 
 
     return (
-        <userInventory.Provider value={{ getItems, getItemById, addItem, addItemV2, inventory, equipItem, unequipItem }}>
+        <userInventory.Provider value={{ getItems, getItemById, getItemByType, addItem, addItemV2, inventory, equipItem, unequipItem }}>
             {children}
         </userInventory.Provider>
     );

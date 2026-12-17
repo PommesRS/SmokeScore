@@ -83,37 +83,21 @@ export function CounterContextProvider({ children }) {
       });
     }
 
-    async function addToHistory(cigID) {
+    async function addToHistory(id) {
       const history = userData.latestCigs;
 
-      if (history.length == 5) {
-          history.pop()
-          const newHistory = [{
-            geoLocation : geopoint,
-            id: cigID,
-            timestamp: Timestamp.fromDate(new Date())}].concat(history)
-          await updateDoc(docRef, {
-            latestCigs: newHistory
-          })
-      }else if (history.length == 0) {
-        
-        const newHistory = [{
+      console.log(history)
+
+      const newLastCig = {
         geoLocation : geopoint,
-        id: cigID,
-        timestamp: Timestamp.fromDate(new Date())}]
-        await updateDoc(docRef, {
-          latestCigs: newHistory
-        })
-      }else {
-        const newHistory = [{
-          geoLocation : geopoint,
-          id: cigID,
-          timestamp: Timestamp.fromDate(new Date())}].concat(history)
-  
-        await updateDoc(docRef, {
-          latestCigs: newHistory
-        })
+        id: id,
+        timestamp: Timestamp.fromDate(new Date()),
+        type: isJoint ? 'joint' : 'cigarette'
       }
+
+      await setDoc(docRef, {
+        latestCigs: newLastCig
+      }, {merge: true})
 
     }
 
@@ -150,7 +134,7 @@ export function CounterContextProvider({ children }) {
           counter: increment(1),
           geoLocations: geoLocationsSnapshot
         })
-        addToHistory(geoLocationsSnapshot[index].id)
+        //addToHistory(geoLocationsSnapshot[index].id)
         incrementMonthStat()
       } else{
         jointLocationsSnapshot[index].amount += 1
@@ -170,6 +154,7 @@ export function CounterContextProvider({ children }) {
       )
     }
 
+    addToHistory(cigUID)
     if(isJoint) return;
 
     async function incrementMonthStat(params) {

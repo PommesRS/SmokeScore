@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Counter, Stats, Login, SignUp, ProtectedRoute, Friends, Map, Settings, About, Inventory, ProfilePage,
-  Style, Paywall, PaywallStats, PaywallRender, EventPopup, Events, Support, Badges, Collectables, PetCustomization, Quests } from './index.js';
+  Style, Paywall, PaywallStats, PaywallRender, EventPopup, Events, Support, Badges, Collectables, PetCustomization, Quests, 
+  PetMain} from './index.js';
 import {Home, Palette, BarChart, LocationOn, Diversity3, MilitaryTech, SmokingRooms, AccountCircle, PersonAdd, People, Logout, Group, Work} from '@mui/icons-material'
 import SettingsIcon from '@mui/icons-material/Settings';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -484,7 +485,8 @@ function App() {
           <Route path='/collectables' element={<ProtectedRoute><Collectables/></ProtectedRoute>}/>
           <Route path='/inventory' element={<ProtectedRoute><Inventory/></ProtectedRoute>}/>
           <Route path='/profile' element={<ProtectedRoute><ProfilePage/></ProtectedRoute>}/>
-          <Route path='/pet' element={<ProtectedRoute><PetCustomization/></ProtectedRoute>}/>
+          <Route path='/pet' element={<ProtectedRoute><PetMain/></ProtectedRoute>}/>
+          <Route path='/petwardrobe' element={<ProtectedRoute><PetCustomization/></ProtectedRoute>}/>
           <Route path='/quests' element={<ProtectedRoute><Quests callback={callBack}/></ProtectedRoute>}/>
 
           {/* 404 Fallback Route */}

@@ -18,6 +18,7 @@ import { startOfWeek, endOfWeek, format, getYear, subDays, min, set } from 'date
 import { Badges } from '../index.js'
 import { grey } from '@mui/material/colors';
 import dayjs from 'dayjs';
+import { useUserData } from '../../context/userData.jsx';
 
 const chartBottomColor = getComputedStyle(document.documentElement)
       .getPropertyValue("--chart-bottom")
@@ -42,6 +43,7 @@ const Stats = () => {
     const [hoveredPoint, setHoveredPoint] = useState(null)
     let hoveredPointCache = null
     
+    const {userData} = useUserData();
     const { user } = useUserAuth()
     const theme = useTheme()
 
@@ -194,6 +196,19 @@ const Stats = () => {
      <>
         <Box height={'100%'} pt={8} mb={5} width={'inherit'} display={'flex'} flexDirection={'column'} alignItems="center" justifyContent="center">
 
+            {/* last cig display */}
+            {typeof userData?.latestCigs?.timestamp !== 'undefined' && (
+                <Stack bgcolor={theme.palette.background.paper} position={'relative'} borderRadius={'10px'} border={'0.5px solid rgba(217, 217, 217, 0.2)'} width={'90%'} mt={2} py={1}>
+                    <Stack alignItems={'center'} justifyContent={'space-between'}>
+                        <Typography fontSize={20}>Letzter Eintrag</Typography>
+                        <Typography fontSize={15}>
+                            {userData.latestCigs.type === 'joint' ? 'Joint:' : 'Zigarette:'} {dayjs(userData.latestCigs.timestamp.toDate()).format('DD.MM')} um {dayjs(userData.latestCigs.timestamp.toDate()).format('HH:mm')}
+                        </Typography>
+                    </Stack>  
+                </Stack>
+
+            )}
+
             <Stack height={'60vh'} width={'100%'} mt={2} alignItems={'center'} justifyContent={'space-between'} gap={1} >
 
                 <Stack alignItems={'center'}>
@@ -311,7 +326,9 @@ const Stats = () => {
                     </IconButton>
                 </Stack>
 
+
             </Stack>
+                
             <Box height={'100%'} width={'100%'} p={2} pb={5} alignItems="center" justifyContent="center" display={'flex'} flexDirection={'column'} mt={3} sx={{borderTopLeftRadius: 10, borderTopRightRadius: 10, boxShadow: '0px -4px 15px 5px rgba(0,0,0,0.3)'}}>
                 <Typography sx={{fontWeight: 'Bold', fontSize: '30pt', position: 'relative', ":after": {width: '100px', height: '3px', bgcolor: 'var(--color)', position: 'absolute', content: '" "', bottom: 5, left: '50%', translate: '-50%', borderRadius: '10px'}}}>Abzeichen</Typography>
                 <Typography color={grey[500]} variant='h10' textAlign={'center'}>Hier werden gesammelte abzeichen angezeigt</Typography>

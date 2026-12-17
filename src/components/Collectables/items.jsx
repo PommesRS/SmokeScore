@@ -299,5 +299,39 @@ export const items = [
             slot: 'equippedSmoke',
             assetPath: 'rgba(239,191,4, 0.55)'
         },
+        {
+            id: 'pet_food_steak',
+            icon: ({size, iconStyle, iconAnim, isItem}) => (
+                <Box position={'relative'} height={size} display={'flex'} alignItems={'center'} justifyContent={'center'}>
+                    <img className={iconAnim} src="./pet_food_steak.webp" alt="steak" width={size} style={{position: 'absolute', ...iconStyle}} />
+                </Box>
+            ),
+            amountNeeded: 1,
+            title: 'Steak',
+            desc: 'Mit diesem Item kannst du dein SmokePet füttern und ihm/ihr Energie geben. Steak gibt deinem SmokePet 15% Sättigung.',
+            additionalInfo: ['Item kann Beliebig of im Inventar vorhanden sein.', 'Item wird bei benutzung verbraucht.'],
+            maxAmountInInv: -1,
+            equippable: false,
+            shoppable: true,
+            stackable: true,
+            saturation: 15
+        },
+        {
+            id: 'pet_food_salad',
+            icon: ({size, iconStyle, iconAnim, isItem}) => (
+                <Box position={'relative'} height={size} display={'flex'} alignItems={'center'} justifyContent={'center'}>
+                    <img className={iconAnim} src="./pet_food_salad.webp" alt="steak" width={size} style={{position: 'absolute', ...iconStyle}} />
+                </Box>
+            ),
+            amountNeeded: 1,
+            title: 'Salat',
+            desc: 'Mit diesem Item kannst du dein SmokePet füttern und ihm/ihr Energie geben. Salat gibt deinem SmokePet 8% Sättigung.',
+            additionalInfo: ['Item kann Beliebig of im Inventar vorhanden sein.', 'Item wird bei benutzung verbraucht.'],
+            maxAmountInInv: -1,
+            equippable: false,
+            shoppable: true,
+            stackable: true,
+            saturation: 8
+        },
 
     ]

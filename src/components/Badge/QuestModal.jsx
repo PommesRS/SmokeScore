@@ -168,13 +168,13 @@ const QuestModal = ({onClose, open, quest, desc}) => {
                     {questProgress && (
                         <Typography fontSize={16} color={grey[500]}>Fortstritt: {questProgress}/{quest.target}</Typography>
                     )}
-                    {quest.category === 'coop' && 
+                    {quest.category === 'coop' && (
                         coopPartnerName ? (
                             <Typography fontSize={16} color={grey[500]}>Quest Partner: {coopPartnerName}</Typography>
                         ) : (
                             <Button variant='contained' sx={{':focus': {outline: 'none'}}} disabled={questInProgress} onClick={() => {setFriendInvite(true)}}>Freund Einladen</Button>
                         )
-                    }
+                    )}
                     <Typography fontSize={16}>Belohnung: {quest.reward.smokeDollars} SmokeDollar</Typography>
                 </Stack>
             </Box>

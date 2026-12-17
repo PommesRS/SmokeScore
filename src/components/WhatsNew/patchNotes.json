@@ -9,7 +9,7 @@
         {
             "title": "SmokeQuests",
             "body" : "Die SmokeQuests erweitern das bestehende Abzeichensystem um eine weitere Möglichkeit, Belohnungen zu verdienen. Durch das Abschließen verschiedener Quests können Nutzer SmokeDollar sammeln. Aktuell gibt es fünf Quest-Kategorien mit insgesamt 14 verschiedenen Quests. Das System soll in zukünftigen Versionen um weitere Quests und Kategorien ergänzt werden.Eine besondere Kategorie bilden die sogenannten Coop-Quests. Dabei kann ein Freund zu einer gemeinsamen Quest eingeladen werden. Beide Teilnehmer teilen sich einen gemeinsamen Fortschrittsstand und arbeiten zusammen auf das vorgegebene Ziel hin. Sobald dieses erreicht ist, wird die Belohnung an beide Teilnehmer ausgezahlt.",
-            "imgPath": "./pn3.png"
+            "imgPath": "./pn2.png"
         }
     ],
     "version": "1.7"
